@@ -25,3 +25,10 @@ overrides:
   # (fix i 7.1.6). Verifierat med byte-identisk build-output. Kan tas bort när
   # Docusaurus går till cssnano 7.
   "postcss-selector-parser@<7.1.6": "^7.1.6"
+  # sockjs (även i senaste 0.3.24, via webpack-dev-server@5 i Docusaurus)
+  # deklarerar websocket-driver ^0.7.4, och 0.7.x får ingen fix för
+  # GHSA-v36f-rjg3-3v46 m.fl. (fix i 0.8.0–0.8.3). 0.8 har samma API och
+  # CommonJS-bygge; enda beteendeändringen är att draft75/76-klienter nekas som
+  # standard. Kan tas bort när Docusaurus går till webpack-dev-server 6, som
+  # inte längre beror på sockjs.
+  "websocket-driver@<0.8.3": "^0.8.3"
