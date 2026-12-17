@@ -4,16 +4,20 @@ updates:
   - package-ecosystem: github-actions
     directory: /
     schedule:
-      interval: weekly
+      interval: monthly
     cooldown:
-      default-days: 1
+      default-days: 7
+    groups:
+      github-actions:
+        patterns:
+          - "*"
 
   - package-ecosystem: npm
     directory: /
     schedule:
-      interval: weekly
+      interval: monthly
     cooldown:
-      default-days: 1
+      default-days: 7
     groups:
       docusaurus:
         patterns:
@@ -22,3 +26,7 @@ updates:
         patterns:
           - "react"
           - "react-dom"
+      minor-and-patch:
+        update-types:
+          - "minor"
+          - "patch"
